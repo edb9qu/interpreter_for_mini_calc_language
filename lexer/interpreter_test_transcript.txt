@@ -1,0 +1,152 @@
+These are the expected outputs and results from the interpreter test (format pulled from assignment):
+note: minor formating (multilines, tabs) have been added purely for readability. The programs are run as one continuous string
+
+── Program 1: Standard variable assignment ──────────────
+
+    source: x = 9;
+
+    result: {'x': 9}
+
+    expected: {'x': 9}    (variable x assigned the value 9)
+
+
+
+── Program 2: Arithmetic precedence ──────────────
+
+    source: x = 5 * 1 + 2;
+
+    result: {'x': 7}
+
+    expected: {'x': 7} (uses operator precedence set up by the AST build, multiplication is evaluated before addition: (5 * 1) + 2)
+
+
+── Program 3: Variable lookup ──────────────
+
+    source: x = 25;
+            y = x;
+
+    result:
+    {'x': 25, 'y': 25}
+
+    expected:
+    {'x': 25, 'y': 25} (y runs a lookup and retrieves the value of x)
+
+
+
+── Program 4: Conditional with else, Shadowing ──────────────
+    source: x = 15;
+            if (x > 10) {
+                let x = 0;
+                y = x;
+            }
+            else{ 
+                y = 1;}
+
+
+    result:
+    {'x': 15, 'y': 0}
+
+    expected:
+    {'x': 15, 'y': 0}    (y created within child scopes, and is = x which is = 0 in the if loop but x = 15 still after branch executes)
+
+
+── Program 5: While loop and Iteration ──────────────
+
+    source: i = 0;
+            while (i < 6);
+                i = i + 2
+
+    result:
+    {'i': 6}
+
+    expected:
+    {'i': 6}    (while loop condition is initially true, but terminates upon i iterating to 6)
+
+
+
+── Program 6: Divide by Zero Error handling  ──────────────
+
+    source: z = 15 / 0; //diving by 0
+    result:
+    Runtime error: Cannot divide by 0
+    {}
+
+    expected:
+    Runtime error: Cannot divide by 0
+    {}    (the error is gracefully caught and handled)
+
+
+
+
+Assignment Practice Problems 
+
+The given practice problems needed to be modified to suit the grammar of my language grammar.
+The adjustments made leave the intended purpose of the test problems in tact.
+
+
+── P1: Precedence and Associativity ──────────────
+
+    source: x = 2 + 3 * 4 - 10 / 2;
+
+    result:
+    {'x': 9.0}
+
+    expected:
+    {'x': 9.0}  (multiplication and division are evaluated first, then addition and subtraction, following the AST's operator precedence)
+
+
+
+─ P2: Parentheses Override ──────────────
+
+    source: x = (2 + 3) * (4 - 1);
+
+    result:
+    {'x': 15}
+
+    expected:
+    {'x': 15}    (parentheses override normal operator precedence, ensuring the grouped expressions are evaluated first)
+
+
+── P3: Variables, One Scope ──────────────
+
+    source: x = 5;
+            y = x * x + 1;
+
+    result:
+    {'x': 5, 'y': 26}
+
+    expected:
+    {'x': 5, 'y': 26}    (y finds the existing value of x through variable lookup, and uses this value to calculate within an arithmetic expression)
+
+
+
+── P4: Nested Scope and Variable Shadowing ──────────────
+This syntax had to be the most modified, but still shows off the shadowing behavior.
+
+    source: x = 10;
+            if (x == 10) {
+                let x = 2;
+                y = x * x;
+            }
+            y = y + x
+
+    result:
+    {'x': 10, 'y': 14}
+
+    expected:
+    {'x': 10, 'y': 14}    (the inner assignment creates a local x (2) that shadows the outer x (10) within the conditional's child scope. 
+                            After the scope ends, the outer x (10) remains unchanged and is used to calculate y (y + x))
+
+
+── P5: Undefined Variable  ──────────────
+
+    source: a = 3;
+            x = a + b;
+
+    result:
+    Name error: undefined: b
+    {'a': 3}
+
+    expected:
+    Name error: undefined: b    (the interpreter successfully retrieves a, but raises an error when attempting to look up the undefined variable b)
+    {'a': 3}

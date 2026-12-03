@@ -1,0 +1,22 @@
+program → statement+ 
+
+statement → assignment | if_statement | while_statement | block
+
+assignment → IDENT '=' expr ';'
+
+if_statement → 'if' '(' condition ')' block | 'if' '(' condition ')' block 'else' block
+
+while_statement → 'while' '(' condition ')' statement
+
+ 
+declaration → 'let' assignment
+
+condition → expr comparison expr
+
+comparison → '<' | '>' | '==' | '!='
+
+expr → term ( ('+' | '-') term )*
+
+term → factor ( ('*' | '/') factor )*
+
+factor → NUMBER | IDENT | '(' expr ')'
