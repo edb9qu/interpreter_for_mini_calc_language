@@ -22,9 +22,7 @@ or "python interpreter.py [your txt filename]" if Python is configured in PATH
 interpreter() can also be used as a function in a new python file. Import the function, and pass in the file name you would like to interpret as an argument. Once again, ensure all specified files are within the folder. 
 
 ### Walkthough link
-Included in comment on assignment.
-
-Thank you very much.
+https://youtu.be/l3jLXpugcvw 
 
 ## PHASE 2 PARSER
 
